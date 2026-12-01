@@ -4,7 +4,7 @@ What do key economic and financial indicators reveal about the U.S. economy and 
 
 ## Overview
 
-An interactive economic dashboard built for the International Finance course at Kellogg School of Management.
+An interactive dashboard for exploring U.S. economic conditions and the strength of the dollar through five key indicators.
 
 ## Indicators
 
