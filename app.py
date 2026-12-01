@@ -15,9 +15,7 @@ from refresh_data import (
 )
 
 
-# ==================================================
-# PAGE CONFIGURATION
-# ==================================================
+# ── PAGE CONFIGURATION ─────────────────────────
 
 st.set_page_config(
     page_title="U.S. Economy at a Glance",
@@ -26,9 +24,7 @@ st.set_page_config(
 )
 
 
-# ==================================================
-# DESIGN SYSTEM
-# ==================================================
+# ── DESIGN SYSTEM ──────────────────────────────
 
 st.markdown(
     """
@@ -39,7 +35,7 @@ st.markdown(
         max-width: none !important;
         box-sizing: border-box !important;
         padding-top: 6rem !important;
-        padding-bottom: 2.5rem !important;
+        padding-bottom: 3rem !important;
         padding-left: clamp(1rem, 2.8vw, 3rem) !important;
         padding-right: clamp(1rem, 2.8vw, 3rem) !important;
     }
@@ -47,98 +43,151 @@ st.markdown(
     h1 {
         font-size: clamp(2rem, 3vw, 3rem) !important;
         font-weight: 750 !important;
-        letter-spacing: -0.045em !important;
+        letter-spacing: -0.05em !important;
         line-height: 1.2 !important;
         padding-top: 0 !important;
         margin-bottom: 0 !important;
     }
 
     [data-testid="stVerticalBlock"] {
-        gap: 0.7rem;
+        gap: 0.75rem;
     }
 
     [data-testid="stVerticalBlockBorderWrapper"] {
-        border-radius: 14px;
-    }
-
-    [class*="st-key-card_"] {
-        border-radius: 14px;
-        background: var(
-            --secondary-background-color,
-            transparent
-        );
+        border-radius: 15px;
     }
 
     .subtitle {
         font-size: 1rem;
         line-height: 1.55;
-        color: inherit;
-        opacity: 0.85;
-        margin-bottom: 0.3rem;
+        color: #52637A;
+        margin-bottom: 0.35rem;
+    }
+
+    .st-key-controls {
+        background: #FFFFFF;
+        border-radius: 14px;
+        box-shadow: 0 2px 8px rgba(23,36,58,0.035);
+    }
+
+    [class*="st-key-card_"],
+    .st-key-linked_panel {
+        background: #FFFFFF !important;
+        color: #17243A;
+        border-radius: 15px;
+        box-shadow:
+            0 2px 5px rgba(23,36,58,0.035),
+            0 6px 18px rgba(23,36,58,0.035);
+        transition: box-shadow 160ms ease;
+    }
+
+    [class*="st-key-card_"]:hover {
+        box-shadow:
+            0 3px 8px rgba(23,36,58,0.045),
+            0 8px 24px rgba(23,36,58,0.055);
+    }
+
+    .indicator-heading {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+    }
+
+    .indicator-accent {
+        height: 20px;
+        width: 4px;
+        border-radius: 3px;
+        flex-shrink: 0;
     }
 
     .indicator-title {
-        font-size: 1.18rem;
-        font-weight: 650;
+        font-size: 1.19rem;
+        font-weight: 680;
         letter-spacing: -0.025em;
         line-height: 1.3;
+        color: #17243A;
     }
 
     .indicator-description {
-        font-size: 0.88rem;
-        line-height: 1.45;
-        opacity: 0.85;
-        margin-top: 0.35rem;
+        color: #52637A;
+        font-size: 0.86rem;
+        line-height: 1.5;
+        margin-top: 0.45rem;
         min-height: 2.4em;
     }
 
     .indicator-period {
-        font-size: 0.79rem;
-        opacity: 0.82;
+        color: #64748B;
+        font-size: 0.76rem;
         margin-top: 0.25rem;
     }
 
     .indicator-value {
-        font-size: 2.2rem;
-        line-height: 1.2;
+        color: #17243A;
+        font-size: 2.35rem;
+        line-height: 1.18;
         font-weight: 700;
-        letter-spacing: -0.045em;
+        letter-spacing: -0.05em;
         font-variant-numeric: tabular-nums;
     }
 
     .indicator-change {
+        color: #52637A;
         font-size: 0.8rem;
-        opacity: 0.85;
-        margin-top: 0.25rem;
+        margin-top: 0.35rem;
     }
 
     .metadata {
-        font-size: 0.8rem;
-        line-height: 1.5;
-        opacity: 0.88;
-        color: inherit;
+        font-size: 0.79rem;
+        line-height: 1.55;
+        color: #52637A;
     }
 
     .metadata a {
-        color: inherit !important;
+        color: #356A9A !important;
+        text-decoration: none;
+        font-weight: 550;
+    }
+
+    .metadata a:hover {
         text-decoration: underline;
         text-underline-offset: 3px;
     }
 
-    .metadata a:hover {
-        opacity: 0.7;
+    .card-footer {
+        border-top: 1px solid #EDF0F4;
+        padding-top: 10px;
+        margin-top: 2px;
+    }
+
+    .benchmark-note {
+        font-size: 0.79rem;
+        color: #52637A;
+        margin-top: 5px;
+    }
+
+    .section-title {
+        color: #17243A;
+        font-size: 1.3rem;
+        font-weight: 680;
+        letter-spacing: -0.025em;
     }
 
     .stButton button,
     .stDownloadButton button {
         border-radius: 9px;
         font-weight: 550;
-        transition: transform 150ms ease,
-                    background-color 150ms ease;
+        transition:
+            transform 150ms ease,
+            background-color 150ms ease,
+            border-color 150ms ease,
+            box-shadow 150ms ease;
     }
 
     .stButton button:hover,
     .stDownloadButton button:hover {
+        border-color: #208F80;
+        box-shadow: 0 2px 6px rgba(32,143,128,0.12);
         transform: translateY(-1px);
     }
 
@@ -148,28 +197,26 @@ st.markdown(
     }
 
     button:focus-visible {
-        outline: 2px solid currentColor;
+        outline: 2px solid #208F80;
         outline-offset: 3px;
     }
 
     .comparison-grid {
         display: grid;
         grid-template-columns:
-            repeat(auto-fit, minmax(min(100%, 245px), 1fr));
+            repeat(auto-fit, minmax(min(100%,245px),1fr));
         gap: 12px;
-        margin: 10px 0;
+        margin: 12px 0;
     }
 
     .comparison-card {
-        min-width: 0;
-        padding: 16px;
+        background: #FFFFFF;
+        color: #17243A;
+        border: 1px solid #E1E7EE;
         border-radius: 12px;
-        background: color-mix(
-            in srgb, currentColor 3%, transparent
-        );
-        border: 1px solid color-mix(
-            in srgb, currentColor 12%, transparent
-        );
+        padding: 16px;
+        min-width: 0;
+        box-shadow: 0 2px 8px rgba(23,36,58,0.025);
     }
 
     .comparison-title {
@@ -178,7 +225,7 @@ st.markdown(
         gap: 8px;
         font-size: 0.88rem;
         font-weight: 650;
-        margin-bottom: 13px;
+        margin-bottom: 14px;
     }
 
     .indicator-dot {
@@ -190,39 +237,66 @@ st.markdown(
 
     .comparison-values {
         display: grid;
-        grid-template-columns: 1fr 22px 1fr;
+        grid-template-columns: 1fr 20px 1fr;
         align-items: center;
         gap: 5px;
     }
 
     .comparison-number {
-        font-size: 1.35rem;
+        font-size: 1.4rem;
         font-weight: 650;
-        letter-spacing: -0.035em;
+        letter-spacing: -0.04em;
         font-variant-numeric: tabular-nums;
     }
 
     .comparison-period {
         font-size: 0.75rem;
-        opacity: 0.8;
-        margin-top: 3px;
+        color: #64748B;
+        margin-top: 4px;
     }
 
     .comparison-arrow {
+        color: #8795A5;
         text-align: center;
-        opacity: 0.55;
     }
 
     .comparison-change {
         display: inline-block;
+        color: #34465B;
         font-size: 0.82rem;
         font-weight: 650;
-        margin-top: 12px;
-        padding: 4px 9px;
+        padding: 5px 9px;
+        margin-top: 13px;
         border-radius: 6px;
-        background: color-mix(
-            in srgb, currentColor 6%, transparent
-        );
+        background: #EDF1F5;
+    }
+
+    .methodology-grid {
+        display: grid;
+        grid-template-columns:
+            repeat(auto-fit,minmax(min(100%,280px),1fr));
+        gap: 12px;
+        margin: 8px 0 16px;
+    }
+
+    .methodology-card {
+        padding: 14px;
+        background: #FFFFFF;
+        border: 1px solid #E1E7EE;
+        border-radius: 10px;
+    }
+
+    .methodology-title {
+        color: #17243A;
+        font-weight: 650;
+        font-size: 0.9rem;
+        margin-bottom: 6px;
+    }
+
+    .methodology-text {
+        color: #52637A;
+        font-size: 0.84rem;
+        line-height: 1.55;
     }
 
     .modebar,
@@ -230,7 +304,7 @@ st.markdown(
         display: none !important;
     }
 
-    @media (max-width: 700px) {
+    @media (max-width:700px) {
         [data-testid="stMainBlockContainer"],
         .block-container {
             padding-top: 5.5rem !important;
@@ -245,6 +319,10 @@ st.markdown(
         .comparison-grid {
             grid-template-columns: 1fr;
         }
+
+        .indicator-value {
+            font-size: 2rem;
+        }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -258,9 +336,7 @@ st.markdown(
 )
 
 
-# ==================================================
-# INDICATORS
-# ==================================================
+# ── INDICATOR DEFINITIONS ──────────────────────
 
 INDICATORS = {
     "gdp": {
@@ -273,8 +349,14 @@ INDICATORS = {
         "source": "BEA",
         "frequency": "Quarterly",
         "units": "Annualized quarterly growth (%)",
-        "color": "#4287C7",
+        "short_units": "Annualized growth %",
+        "color": "#347FC4",
+        "tint": "#F5F9FE",
         "reference": 0,
+        "method": (
+            "Real GDP growth from the previous quarter, "
+            "expressed at an annualized rate."
+        ),
     },
     "inflation": {
         "title": "Core Inflation",
@@ -286,8 +368,14 @@ INDICATORS = {
         "source": "BEA",
         "frequency": "Monthly",
         "units": "Year-over-year change (%)",
-        "color": "#B98232",
+        "short_units": "Year-over-year %",
+        "color": "#BC7C24",
+        "tint": "#FCF9F3",
         "reference": None,
+        "method": (
+            "Percentage change in the Core PCE price "
+            "index compared with the same month one year earlier."
+        ),
     },
     "fed_rate": {
         "title": "Fed Interest Rate",
@@ -299,8 +387,14 @@ INDICATORS = {
         "source": "Federal Reserve",
         "frequency": "Monthly",
         "units": "Monthly average effective rate (%)",
-        "color": "#8E74C8",
+        "short_units": "Effective rate %",
+        "color": "#8465C4",
+        "tint": "#F8F6FC",
         "reference": None,
+        "method": (
+            "Monthly average of the effective "
+            "federal funds rate."
+        ),
     },
     "unemployment": {
         "title": "Unemployment",
@@ -312,8 +406,14 @@ INDICATORS = {
         "source": "BLS",
         "frequency": "Monthly",
         "units": "Seasonally adjusted rate (%)",
-        "color": "#C57473",
+        "short_units": "Unemployment %",
+        "color": "#C9666D",
+        "tint": "#FDF7F7",
         "reference": None,
+        "method": (
+            "Monthly unemployment rate, "
+            "adjusted for seasonal patterns."
+        ),
     },
     "dollar": {
         "title": "Real Dollar Strength",
@@ -325,8 +425,14 @@ INDICATORS = {
         "source": "BIS",
         "frequency": "Monthly",
         "units": "Real index · 30-year average = 100",
-        "color": "#208F80",
+        "short_units": "Real index",
+        "color": "#138D80",
+        "tint": "#F2FAF8",
         "reference": 100,
+        "method": (
+            "BIS real narrow effective exchange rate, "
+            "rebased to its latest 30-year average."
+        ),
     },
 }
 
@@ -339,9 +445,7 @@ MANUAL_SNAPSHOT = (
 )
 
 
-# ==================================================
-# DATA LOADING AND REFRESH
-# ==================================================
+# ── DATA LOADING AND REFRESH ───────────────────
 
 @st.cache_resource
 def refresh_lock():
@@ -445,9 +549,7 @@ def metadata(text):
     )
 
 
-# ==================================================
-# HEADER
-# ==================================================
+# ── HEADER ─────────────────────────────────────
 
 st.title("U.S. Economy at a Glance")
 
@@ -468,15 +570,14 @@ except RuntimeError:
     st.stop()
 
 status_col, refresh_col = st.columns(
-    [6, 1],
-    vertical_alignment="center",
+    [6, 1], vertical_alignment="center"
 )
 
 with refresh_col:
     refresh_clicked = st.button(
         "↻ Refresh data",
         use_container_width=True,
-        help="Retrieve the latest available economic data.",
+        help="Retrieve the latest available observations.",
     )
 
 if refresh_clicked:
@@ -509,9 +610,7 @@ with status_col:
     )
 
 
-# ==================================================
-# DATA PREPARATION
-# ==================================================
+# ── DATA PREPARATION ──────────────────────────
 
 raw_frames = {
     key: make_frame(snapshot["series"][key])
@@ -527,9 +626,8 @@ core_pce_index = make_frame(
     snapshot["series"]["core_pce_index"]
 )
 
-# Rebase the BIS real exchange rate using its latest
-# 360 calendar months. The benchmark is independent
-# of the selected dashboard date range.
+# Rebase the BIS index using its latest 360 calendar
+# months. The benchmark is independent of the viewing range.
 
 dollar_raw = raw_frames["dollar"].set_index("date")["value"]
 
@@ -589,9 +687,7 @@ default_start = max(
 default_end = latest.date()
 
 
-# ==================================================
-# GLOBAL CONTROLS
-# ==================================================
+# ── GLOBAL CONTROLS ────────────────────────────
 
 if "time_range" not in st.session_state:
     requested = st.query_params.get("range", "5Y")
@@ -629,7 +725,7 @@ def keep_view_selected():
         st.session_state.dashboard_view = "Overview"
 
 
-with st.container(border=True):
+with st.container(border=True, key="controls"):
 
     range_col, view_col, recession_col, reset_col = st.columns(
         [3, 2.3, 1.8, 1],
@@ -695,9 +791,7 @@ selected_frames = {
 }
 
 
-# ==================================================
-# FORMATTING
-# ==================================================
+# ── FORMATTING ─────────────────────────────────
 
 def period_label(key, value):
     date = pd.Timestamp(value)
@@ -722,9 +816,7 @@ def format_change(key, previous, current):
     return f"{current - previous:+.2f} pp"
 
 
-# ==================================================
-# RECESSION PERIODS
-# ==================================================
+# ── RECESSION PERIODS ──────────────────────────
 
 recession_frame = make_frame(
     snapshot["series"]["recession"]
@@ -755,29 +847,31 @@ def recession_intervals(frame):
 RECESSIONS = recession_intervals(recession_frame)
 
 
-def shade_recessions(fig):
+def shade_recessions(fig, bands=None):
     if not show_recessions:
         return
 
+    if bands is None:
+        bands = [(0, 1)]
+
     for left, right in RECESSIONS:
         if right > start and left < end:
-            fig.add_shape(
-                type="rect",
-                xref="x",
-                yref="paper",
-                x0=max(left, start),
-                x1=min(right, end),
-                y0=0,
-                y1=1,
-                fillcolor="rgba(125,140,160,0.16)",
-                line_width=0,
-                layer="below",
-            )
+            for bottom, top in bands:
+                fig.add_shape(
+                    type="rect",
+                    xref="x",
+                    yref="paper",
+                    x0=max(left, start),
+                    x1=min(right, end),
+                    y0=bottom,
+                    y1=top,
+                    fillcolor="rgba(100,116,139,0.16)",
+                    line_width=0,
+                    layer="below",
+                )
 
 
-# ==================================================
-# CHART FUNCTIONS
-# ==================================================
+# ── CHART DESIGN ───────────────────────────────
 
 CHART_CONFIG = {
     "displayModeBar": False,
@@ -792,9 +886,7 @@ CHART_CONFIG = {
 def chart_trace(key, frame, yaxis="y", linked=False):
     info = INDICATORS[key]
 
-    # Preserve native observation frequencies.
-    # Missing periods remain gaps, never estimated values.
-
+    # Retain missing observations as gaps.
     frequency = "QS-JAN" if key == "gdp" else "MS"
 
     if not frame.empty:
@@ -845,7 +937,7 @@ def chart_trace(key, frame, yaxis="y", linked=False):
         ),
         line=dict(
             color=info["color"],
-            width=2.3,
+            width=2.5,
             shape="linear",
         ),
         marker=dict(size=4),
@@ -870,29 +962,31 @@ def y_axis_range(key, frame):
 
 def base_layout(fig, height, linked=False):
     years = (end - start).days / 365.25
+
     tick_format = "%Y" if years >= 10 else "%b %Y"
 
     fig.update_layout(
         height=height,
         margin=dict(
-            l=12,
-            r=18,
-            t=30 if linked else 12,
-            b=30,
+            l=16,
+            r=20,
+            t=45 if linked else 15,
+            b=35,
         ),
         paper_bgcolor="rgba(0,0,0,0)",
         plot_bgcolor="rgba(0,0,0,0)",
         font=dict(
             family="Arial, sans-serif",
+            color="#52637A",
             size=12,
         ),
         showlegend=False,
         hovermode="x unified" if linked else "closest",
-        hoverdistance=35,
+        hoverdistance=45,
         dragmode=False,
         hoverlabel=dict(
             bgcolor="#FFFFFF",
-            bordercolor="#CBD5E1",
+            bordercolor="#B8C5D3",
             font=dict(
                 family="Arial, sans-serif",
                 color="#17243A",
@@ -911,12 +1005,13 @@ def base_layout(fig, height, linked=False):
         showspikes=True,
         spikemode="across",
         spikesnap="data",
-        spikecolor="#8795A5",
+        spikecolor="#64748B",
         spikedash="dot",
         spikethickness=1,
         nticks=7,
         tickformat=tick_format,
         hoverformat="%b %Y",
+        tickfont=dict(size=12, color="#52637A"),
         automargin=True,
     )
 
@@ -926,20 +1021,47 @@ def base_layout(fig, height, linked=False):
         automargin=True,
         nticks=5,
         showline=False,
+        gridcolor="#E6EBF1",
+        tickfont=dict(size=12, color="#52637A"),
     )
 
-    shade_recessions(fig)
     return fig
 
 
-def individual_chart(key, frame):
-    info = INDICATORS[key]
+def add_reference_line(fig, key, axis="y"):
+    reference = INDICATORS[key]["reference"]
 
+    if reference is None:
+        return
+
+    # Dollar benchmark receives greater visual emphasis.
+    # No annotation or label is added to the line.
+
+    dollar = key == "dollar"
+
+    fig.add_shape(
+        type="line",
+        xref="paper",
+        yref=axis,
+        x0=0,
+        x1=1,
+        y0=reference,
+        y1=reference,
+        line=dict(
+            color="#475569" if dollar else "#9AA8B8",
+            dash="dash" if dollar else "dot",
+            width=2.2 if dollar else 1.1,
+        ),
+        layer="above" if dollar else "below",
+    )
+
+
+def individual_chart(key, frame):
     fig = go.Figure(chart_trace(key, frame))
 
     base_layout(
         fig,
-        height=305 if key == "dollar" else 235,
+        height=315 if key == "dollar" else 245,
     )
 
     fig.update_yaxes(
@@ -951,14 +1073,8 @@ def individual_chart(key, frame):
     if axis_range is not None:
         fig.update_yaxes(range=axis_range)
 
-    if info["reference"] is not None:
-        fig.add_hline(
-            y=info["reference"],
-            line_dash="dot",
-            line_width=1,
-            line_color="#94A3B8",
-            layer="below",
-        )
+    shade_recessions(fig)
+    add_reference_line(fig, key)
 
     return fig
 
@@ -967,8 +1083,7 @@ def source_metadata(key):
     info = INDICATORS[key]
 
     latest_period = period_label(
-        key,
-        frames[key].iloc[-1]["date"],
+        key, frames[key].iloc[-1]["date"]
     )
 
     metadata(
@@ -981,9 +1096,7 @@ def source_metadata(key):
     )
 
 
-# ==================================================
-# OVERVIEW CARDS
-# ==================================================
+# ── OVERVIEW CARDS ─────────────────────────────
 
 def render_card(key):
     info = INDICATORS[key]
@@ -993,8 +1106,11 @@ def render_card(key):
     with st.container(border=True, key=f"card_{key}"):
 
         st.markdown(
+            f'<div class="indicator-heading">'
+            f'<span class="indicator-accent" '
+            f'style="background:{info["color"]}"></span>'
             f'<div class="indicator-title">'
-            f'{info["title"]}</div>'
+            f'{info["title"]}</div></div>'
             f'<div class="indicator-description">'
             f'{info["description"]}</div>',
             unsafe_allow_html=True,
@@ -1006,13 +1122,8 @@ def render_card(key):
         else:
             current = frame.iloc[-1]
 
-            period = period_label(
-                key, current["date"]
-            )
-
-            value = format_value(
-                key, current["value"]
-            )
+            period = period_label(key, current["date"])
+            value = format_value(key, current["value"])
 
             earlier = full_frame[
                 full_frame["date"] < current["date"]
@@ -1043,32 +1154,50 @@ def render_card(key):
             st.plotly_chart(
                 individual_chart(key, frame),
                 use_container_width=True,
-                theme="streamlit",
+                theme=None,
                 config=CHART_CONFIG,
                 key=f"chart_{key}",
             )
 
+        st.markdown(
+            '<div class="card-footer"></div>',
+            unsafe_allow_html=True,
+        )
+
         source_metadata(key)
 
         if key == "dollar":
-            metadata(
-                f"100 = average real dollar strength over "
-                f"{benchmark_label}. Higher means stronger."
+            st.markdown(
+                f'<div class="benchmark-note">'
+                f'100 = average real dollar strength over '
+                f'{benchmark_label}. Higher means stronger.'
+                f'</div>',
+                unsafe_allow_html=True,
             )
 
 
-# ==================================================
-# LINKED CHARTS
-# ==================================================
+# ── LINKED CHARTS ──────────────────────────────
 
 def linked_figure():
     fig = go.Figure()
 
-    gap = 0.045
+    # A shared horizontal axis preserves synchronized
+    # hovering without custom JavaScript.
+
+    gap = 0.077
     band = (1 - gap * (len(ORDER) - 1)) / len(ORDER)
+    bands = []
+
+    years = (end - start).days / 365.25
+    date_format = "%Y" if years >= 10 else "%b %Y"
+
+    tick_dates = pd.date_range(
+        start=start,
+        end=end,
+        periods=5,
+    )
 
     for index, key in enumerate(ORDER):
-
         axis = "y" if index == 0 else f"y{index + 1}"
 
         layout_axis = (
@@ -1079,8 +1208,26 @@ def linked_figure():
         top = 1 - index * (band + gap)
         bottom = max(0, top - band)
 
+        bands.append((bottom, top))
+
         info = INDICATORS[key]
         frame = selected_frames[key]
+
+        # A very subtle tinted background separates
+        # the five linked indicator panels.
+
+        fig.add_shape(
+            type="rect",
+            xref="paper",
+            yref="paper",
+            x0=0,
+            x1=1,
+            y0=bottom,
+            y1=top,
+            fillcolor=info["tint"],
+            line_width=0,
+            layer="below",
+        )
 
         fig.add_trace(
             chart_trace(
@@ -1110,39 +1257,82 @@ def linked_figure():
             layout_axis: axis_settings
         })
 
+        latest_period = period_label(
+            key,
+            frames[key].iloc[-1]["date"],
+        )
+
+        # Panel heading and compact source information.
+
         fig.add_annotation(
             x=0,
             y=top,
             xref="paper",
             yref="paper",
-            text=info["title"],
+            text=f"<b>{info['title']}</b>",
             showarrow=False,
             xanchor="left",
             yanchor="bottom",
+            yshift=7,
             font=dict(
-                size=13,
+                size=14,
                 color=info["color"],
             ),
         )
 
-        if info["reference"] is not None:
-            fig.add_shape(
-                type="line",
-                xref="paper",
-                yref=axis,
-                x0=0,
-                x1=1,
-                y0=info["reference"],
-                y1=info["reference"],
-                line=dict(
-                    color="#94A3B8",
-                    dash="dot",
-                    width=1,
-                ),
-                layer="below",
-            )
+        fig.add_annotation(
+            x=1,
+            y=top,
+            xref="paper",
+            yref="paper",
+            text=(
+                f"{info['short_units']} · "
+                f"{info['source']} · "
+                f"{latest_period}"
+            ),
+            showarrow=False,
+            xanchor="right",
+            yanchor="bottom",
+            yshift=7,
+            font=dict(
+                size=10,
+                color="#64748B",
+            ),
+        )
 
-    base_layout(fig, height=950, linked=True)
+        # Repeat date labels beneath the upper four
+        # panels while maintaining one shared x-axis.
+
+        if index < len(ORDER) - 1:
+            for tick_index, tick in enumerate(tick_dates):
+                anchor = "center"
+
+                if tick_index == 0:
+                    anchor = "left"
+                elif tick_index == len(tick_dates) - 1:
+                    anchor = "right"
+
+                fig.add_annotation(
+                    x=tick,
+                    y=bottom,
+                    xref="x",
+                    yref="paper",
+                    text=tick.strftime(date_format),
+                    showarrow=False,
+                    xanchor=anchor,
+                    yanchor="top",
+                    yshift=-5,
+                    font=dict(
+                        size=10,
+                        color="#64748B",
+                    ),
+                )
+
+    base_layout(
+        fig,
+        height=890,
+        linked=True,
+    )
 
     fig.update_layout(
         hoversubplots="axis",
@@ -1152,14 +1342,24 @@ def linked_figure():
     fig.update_xaxes(
         anchor="y5",
         domain=[0, 1],
+        tickmode="array",
+        tickvals=list(tick_dates),
+        ticktext=[
+            tick.strftime(date_format)
+            for tick in tick_dates
+        ],
     )
+
+    shade_recessions(fig, bands=bands)
+
+    for index, key in enumerate(ORDER):
+        axis = "y" if index == 0 else f"y{index + 1}"
+        add_reference_line(fig, key, axis=axis)
 
     return fig
 
 
-# ==================================================
-# MAIN DASHBOARD
-# ==================================================
+# ── MAIN DASHBOARD ─────────────────────────────
 
 if view == "Overview":
 
@@ -1183,33 +1383,37 @@ if view == "Overview":
 
 else:
 
-    with st.container(border=True):
-        st.subheader("Explore together")
+    with st.container(border=True, key="linked_panel"):
+
+        st.markdown(
+            '<div class="section-title">Explore together</div>',
+            unsafe_allow_html=True,
+        )
 
         metadata(
-            "Hover to explore the indicators together. "
+            "Hover to explore the five indicators together. "
             "Tooltips identify actual observation periods."
         )
 
         st.plotly_chart(
             linked_figure(),
             use_container_width=True,
-            theme="streamlit",
+            theme=None,
             config=CHART_CONFIG,
             key="linked_charts",
         )
 
-        with st.expander("Chart details"):
+        metadata(
+            f"Dollar benchmark: "
+            f"{benchmark_label} = 100."
+        )
+
+        with st.expander("Chart sources & details"):
             for key in ORDER:
                 st.markdown(
                     f"**{INDICATORS[key]['title']}**"
                 )
                 source_metadata(key)
-
-            metadata(
-                f"Dollar benchmark: "
-                f"{benchmark_label} = 100."
-            )
 
 if show_recessions:
     metadata(
@@ -1220,9 +1424,7 @@ if show_recessions:
     )
 
 
-# ==================================================
-# DATE COMPARISON — BELOW THE CHARTS
-# ==================================================
+# ── DATE COMPARISON ────────────────────────────
 
 with st.expander("Compare two dates", expanded=False):
 
@@ -1348,9 +1550,7 @@ with st.expander("Compare two dates", expanded=False):
         )
 
 
-# ==================================================
-# DATA EXPORT
-# ==================================================
+# ── DATA EXPORT ────────────────────────────────
 
 export_frames = []
 
@@ -1415,96 +1615,92 @@ st.download_button(
 )
 
 
-# ==================================================
-# DATA SOURCES AND METHODOLOGY
-# ==================================================
+# ── DATA SOURCES AND METHODOLOGY ────────────────
 
 with st.expander("Data sources & methodology"):
 
+    method_cards = []
+
+    for key in ORDER:
+        info = INDICATORS[key]
+
+        method_cards.append(
+            '<div class="methodology-card">'
+            f'<div class="methodology-title">'
+            f'{info["title"]}</div>'
+            f'<div class="methodology-text">'
+            f'{info["method"]}</div>'
+            f'<div class="metadata" style="margin-top:8px">'
+            f'<a href="https://fred.stlouisfed.org/series/'
+            f'{info["series"]}" target="_blank" '
+            f'rel="noopener noreferrer">'
+            f'{info["source"]} · {info["series"]}</a>'
+            f'</div></div>'
+        )
+
     st.markdown(
-        """
-        **Economic Growth**
-
-        Real GDP growth, reported as annualized
-        quarterly percentage growth.
-
-        **Core Inflation**
-
-        Year-over-year percentage change in the Core PCE
-        price index, calculated before filtering the data.
-
-        **Fed Interest Rate**
-
-        Monthly average effective federal funds rate.
-
-        **Unemployment**
-
-        Monthly, seasonally adjusted unemployment rate.
-        """
+        '<div class="methodology-grid">'
+        + "".join(method_cards)
+        + '</div>',
+        unsafe_allow_html=True,
     )
 
-    st.markdown(
-        f"""
-        **Real Dollar Strength**
+    st.markdown("**Real dollar benchmark**")
 
-        The BIS real narrow effective exchange rate adjusts
-        for relative consumer prices across trading partners.
-
-        The original index is rebased so its latest
-        360-month average equals 100.
-
-        - Benchmark period: {benchmark_label}
-        - Original BIS average: {benchmark:.4f}
-        - Calculation: original index ÷ benchmark × 100
-
-        Values above 100 indicate a stronger dollar
-        relative to its historical benchmark. Values
-        below 100 indicate a weaker dollar.
-
-        The historical average is a reference point,
-        not a definitive estimate of fair value.
-
-        The benchmark updates as new monthly observations
-        become available, so historical rebased values
-        may also change. Selecting another chart range
-        does not change the benchmark.
-
-        Original published BIS values are preserved
-        in the CSV download.
-        """
+    metadata(
+        f"Benchmark period: {benchmark_label}<br>"
+        f"Original BIS average: {benchmark:.4f}<br>"
+        "Calculation: original index ÷ benchmark × 100"
     )
 
-    st.markdown(
-        """
-        **Historical coverage**
+    metadata(
+        "Above 100 means stronger than the historical "
+        "average; below 100 means weaker. This is a "
+        "historical reference, not an estimate of fair value."
+    )
 
-        Common history begins in 1964. GDP is quarterly;
-        the remaining indicators are monthly. Missing
-        observations are not interpolated.
+    metadata(
+        "The benchmark updates with new monthly observations, "
+        "not when the chart range changes. Original BIS values "
+        "are preserved in the CSV download."
+    )
 
-        **Updates**
+    st.markdown("**Coverage & updates**")
 
-        Data are retrieved through FRED daily at 13:00 UTC.
-        Manual refresh is also available. Failed refreshes
-        preserve the previous successful dataset.
+    metadata(
+        "Common history begins in 1964. GDP is quarterly; "
+        "the remaining indicators are monthly. Missing "
+        "observations are not interpolated."
+    )
 
-        Observation dates differ from refresh timestamps.
-        Historical data may be revised.
+    metadata(
+        "Data are retrieved through FRED daily at 13:00 UTC. "
+        "Manual refresh is also available. Failed updates "
+        "preserve the previous successful dataset."
+    )
 
-        **Limitations**
+    st.markdown("**Limitations**")
 
-        The BIS narrow index covers a limited basket
-        of trading partners. Historical relationships
-        do not necessarily establish causation.
+    metadata(
+        "Economic data are subject to publication delays "
+        "and revisions. The BIS narrow index covers a "
+        "limited basket of trading partners. Historical "
+        "relationships do not establish causation."
+    )
 
-        **Original data providers**
+    st.markdown("**Original data providers**")
 
-        - [Bureau of Economic Analysis](https://apps.bea.gov/iTable/)
-        - [Federal Reserve](https://www.federalreserve.gov/releases/h15/)
-        - [Bureau of Labor Statistics](https://data.bls.gov/timeseries/LNS14000000)
-        - [Bank for International Settlements](https://data.bis.org/topics/EER)
-        - [FRED](https://fred.stlouisfed.org/)
-        """
+    metadata(
+        '<a href="https://apps.bea.gov/iTable/" '
+        'target="_blank">BEA</a> · '
+        '<a href="https://www.federalreserve.gov/releases/h15/" '
+        'target="_blank">Federal Reserve</a> · '
+        '<a href="https://data.bls.gov/timeseries/LNS14000000" '
+        'target="_blank">BLS</a> · '
+        '<a href="https://data.bis.org/topics/EER" '
+        'target="_blank">BIS</a> · '
+        '<a href="https://fred.stlouisfed.org/" '
+        'target="_blank">FRED</a>'
     )
 
 metadata(
