@@ -24,7 +24,7 @@ All data are retrieved through FRED.
 - Core inflation is calculated as the year-over-year percentage change in the Core PCE price index.
 - The federal funds rate is a monthly average.
 - Unemployment is seasonally adjusted.
-- The real dollar index measures inflation-adjusted dollar strength against a weighted basket of trading-partner currencies (2020 = 100). A higher index indicates real appreciation.
+- The BIS real dollar index is rebased so its latest 30-year average equals 100. Higher values indicate stronger real dollar purchasing power relative to this historical benchmark. Original BIS values are preserved for verification, and the benchmark updates as new observations become available.
 - Historical coverage begins in 1964. Original observation frequencies are preserved.
 
 ## Automatic Updates
